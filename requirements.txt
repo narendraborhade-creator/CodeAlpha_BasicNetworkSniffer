@@ -1,0 +1,2 @@
+# Optional for cross-platform live packet capture (offline --pcap and --simulate work with Python stdlib only)
+scapy>=2.5.0

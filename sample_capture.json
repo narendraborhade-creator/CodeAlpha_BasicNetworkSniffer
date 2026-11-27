@@ -1,0 +1,304 @@
+{
+  "generated_at": "2026-11-27T06:21:46.809990",
+  "summary": {
+    "total_packets": 15,
+    "total_bytes": 2033,
+    "protocols": {
+      "TCP": 6,
+      "HTTP": 3,
+      "DNS": 2,
+      "ARP": 1,
+      "TLS": 1,
+      "ICMP": 1,
+      "UDP": 1
+    },
+    "top_sources": [
+      [
+        "192.168.1.15",
+        6
+      ],
+      [
+        "10.10.20.99",
+        5
+      ],
+      [
+        "192.168.1.22",
+        1
+      ],
+      [
+        "192.168.1.44",
+        1
+      ],
+      [
+        "192.168.1.33",
+        1
+      ]
+    ],
+    "top_destinations": [
+      [
+        "192.168.1.10",
+        5
+      ],
+      [
+        "10.0.0.50",
+        3
+      ],
+      [
+        "192.168.1.1",
+        2
+      ],
+      [
+        "8.8.8.8",
+        1
+      ],
+      [
+        "140.82.114.6",
+        1
+      ]
+    ],
+    "alerts": {
+      "CLEARTEXT_CREDENTIAL": 1,
+      "HIGH_SYN_RATE_POSSIBLE_SCAN": 1,
+      "LONG_DNS_QUERY_POSSIBLE_TUNNEL": 1,
+      "HTTP_BASIC_AUTH": 1,
+      "INSECURE_CLEARTEXT_PROTOCOL": 1
+    }
+  },
+  "packets": [
+    {
+      "packet_id": 1,
+      "timestamp": "06:21:46.809",
+      "protocol": "ARP",
+      "src_ip": "192.168.1.15",
+      "src_port": null,
+      "dst_ip": "192.168.1.1",
+      "dst_port": null,
+      "length": 42,
+      "tcp_flags": "",
+      "info": "Who has 192.168.1.1? Tell 192.168.1.15",
+      "payload_ascii": "",
+      "payload_hex": "",
+      "alerts": []
+    },
+    {
+      "packet_id": 2,
+      "timestamp": "06:21:46.809",
+      "protocol": "DNS",
+      "src_ip": "192.168.1.15",
+      "src_port": 54120,
+      "dst_ip": "8.8.8.8",
+      "dst_port": 53,
+      "length": 74,
+      "tcp_flags": "",
+      "info": "Standard query A api.github.com",
+      "payload_ascii": "api.github.com",
+      "payload_hex": "61 70 69 2e 67 69 74 68 75 62 2e 63 6f 6d",
+      "alerts": []
+    },
+    {
+      "packet_id": 3,
+      "timestamp": "06:21:46.809",
+      "protocol": "TLS",
+      "src_ip": "192.168.1.15",
+      "src_port": 51422,
+      "dst_ip": "140.82.114.6",
+      "dst_port": 443,
+      "length": 517,
+      "tcp_flags": "PSH,ACK",
+      "info": "TLSv1.3 Client Hello (SNI=api.github.com)",
+      "payload_ascii": ".....ClientHello api.github.com",
+      "payload_hex": "16 03 01 02 00 43 6c 69 65 6e 74 48 65 6c 6c 6f 20 61 70 69 2e 67 69 74 68 75 62 2e 63 6f 6d",
+      "alerts": []
+    },
+    {
+      "packet_id": 4,
+      "timestamp": "06:21:46.809",
+      "protocol": "HTTP",
+      "src_ip": "192.168.1.22",
+      "src_port": 49811,
+      "dst_ip": "10.0.0.50",
+      "dst_port": 80,
+      "length": 248,
+      "tcp_flags": "PSH,ACK",
+      "info": "POST /login HTTP/1.1",
+      "payload_ascii": "POST /login HTTP/1.1..Host: intranet.local....user=admin&password=SuperSecret2026",
+      "payload_hex": "50 4f 53 54 20 2f 6c 6f 67 69 6e 20 48 54 54 50 2f 31 2e 31 0d 0a 48 6f 73 74 3a 20 69 6e 74 72 ...",
+      "alerts": [
+        "CLEARTEXT_CREDENTIAL"
+      ]
+    },
+    {
+      "packet_id": 5,
+      "timestamp": "06:21:46.809",
+      "protocol": "ICMP",
+      "src_ip": "192.168.1.15",
+      "src_port": null,
+      "dst_ip": "1.1.1.1",
+      "dst_port": null,
+      "length": 98,
+      "tcp_flags": "",
+      "info": "Echo Request (Ping) seq=1",
+      "payload_ascii": "abcdefghijklmnopqrstuvwabcdefghi",
+      "payload_hex": "61 62 63 64 65 66 67 68 69 6a 6b 6c 6d 6e 6f 70 71 72 73 74 75 76 77 61 62 63 64 65 66 67 68 69",
+      "alerts": []
+    },
+    {
+      "packet_id": 6,
+      "timestamp": "06:21:46.809",
+      "protocol": "HTTP",
+      "src_ip": "192.168.1.44",
+      "src_port": 55301,
+      "dst_ip": "10.0.0.50",
+      "dst_port": 8080,
+      "length": 196,
+      "tcp_flags": "PSH,ACK",
+      "info": "GET /search?q=1' OR '1'='1 HTTP/1.1",
+      "payload_ascii": "GET /search?q=1' OR '1'='1 HTTP/1.1..Host: portal.local",
+      "payload_hex": "47 45 54 20 2f 73 65 61 72 63 68 3f 71 3d 31 27 20 4f 52 20 27 31 27 3d 27 31 20 48 54 54 50 2f ...",
+      "alerts": []
+    },
+    {
+      "packet_id": 7,
+      "timestamp": "06:21:46.809",
+      "protocol": "TCP",
+      "src_ip": "10.10.20.99",
+      "src_port": 41001,
+      "dst_ip": "192.168.1.10",
+      "dst_port": 22,
+      "length": 60,
+      "tcp_flags": "SYN",
+      "info": "SSH connection attempt",
+      "payload_ascii": "",
+      "payload_hex": "",
+      "alerts": []
+    },
+    {
+      "packet_id": 8,
+      "timestamp": "06:21:46.809",
+      "protocol": "TCP",
+      "src_ip": "10.10.20.99",
+      "src_port": 41002,
+      "dst_ip": "192.168.1.10",
+      "dst_port": 80,
+      "length": 60,
+      "tcp_flags": "SYN",
+      "info": "Port probe",
+      "payload_ascii": "",
+      "payload_hex": "",
+      "alerts": []
+    },
+    {
+      "packet_id": 9,
+      "timestamp": "06:21:46.809",
+      "protocol": "TCP",
+      "src_ip": "10.10.20.99",
+      "src_port": 41003,
+      "dst_ip": "192.168.1.10",
+      "dst_port": 443,
+      "length": 60,
+      "tcp_flags": "SYN",
+      "info": "Port probe",
+      "payload_ascii": "",
+      "payload_hex": "",
+      "alerts": []
+    },
+    {
+      "packet_id": 10,
+      "timestamp": "06:21:46.809",
+      "protocol": "TCP",
+      "src_ip": "10.10.20.99",
+      "src_port": 41004,
+      "dst_ip": "192.168.1.10",
+      "dst_port": 3306,
+      "length": 60,
+      "tcp_flags": "SYN",
+      "info": "MySQL port probe",
+      "payload_ascii": "",
+      "payload_hex": "",
+      "alerts": []
+    },
+    {
+      "packet_id": 11,
+      "timestamp": "06:21:46.809",
+      "protocol": "TCP",
+      "src_ip": "10.10.20.99",
+      "src_port": 41005,
+      "dst_ip": "192.168.1.10",
+      "dst_port": 8080,
+      "length": 60,
+      "tcp_flags": "SYN",
+      "info": "Alt-HTTP port probe",
+      "payload_ascii": "",
+      "payload_hex": "",
+      "alerts": [
+        "HIGH_SYN_RATE_POSSIBLE_SCAN"
+      ]
+    },
+    {
+      "packet_id": 12,
+      "timestamp": "06:21:46.809",
+      "protocol": "DNS",
+      "src_ip": "192.168.1.33",
+      "src_port": 58901,
+      "dst_ip": "192.168.1.1",
+      "dst_port": 53,
+      "length": 148,
+      "tcp_flags": "",
+      "info": "TXT query suspicious subdomain",
+      "payload_ascii": "4a6f686e446f652d657866696c74726174696f6e2d6368756e6b3031.bad-c2.example.com",
+      "payload_hex": "34 61 36 66 36 38 36 65 34 34 36 66 36 35 32 64 36 35 37 38 36 36 36 39 36 63 37 34 37 32 36 31 ...",
+      "alerts": [
+        "LONG_DNS_QUERY_POSSIBLE_TUNNEL"
+      ]
+    },
+    {
+      "packet_id": 13,
+      "timestamp": "06:21:46.809",
+      "protocol": "UDP",
+      "src_ip": "192.168.1.15",
+      "src_port": 5353,
+      "dst_ip": "224.0.0.251",
+      "dst_port": 5353,
+      "length": 112,
+      "tcp_flags": "",
+      "info": "mDNS service discovery",
+      "payload_ascii": "_http._tcp.local",
+      "payload_hex": "5f 68 74 74 70 2e 5f 74 63 70 2e 6c 6f 63 61 6c",
+      "alerts": []
+    },
+    {
+      "packet_id": 14,
+      "timestamp": "06:21:46.809",
+      "protocol": "HTTP",
+      "src_ip": "192.168.1.18",
+      "src_port": 50234,
+      "dst_ip": "10.0.0.50",
+      "dst_port": 80,
+      "length": 210,
+      "tcp_flags": "PSH,ACK",
+      "info": "GET /admin HTTP/1.1",
+      "payload_ascii": "GET /admin HTTP/1.1..Authorization: Basic YWRtaW46YWRtaW4xMjM=",
+      "payload_hex": "47 45 54 20 2f 61 64 6d 69 6e 20 48 54 54 50 2f 31 2e 31 0d 0a 41 75 74 68 6f 72 69 7a 61 74 69 ...",
+      "alerts": [
+        "HTTP_BASIC_AUTH"
+      ]
+    },
+    {
+      "packet_id": 15,
+      "timestamp": "06:21:46.809",
+      "protocol": "TCP",
+      "src_ip": "192.168.1.15",
+      "src_port": 52210,
+      "dst_ip": "10.0.0.20",
+      "dst_port": 23,
+      "length": 88,
+      "tcp_flags": "PSH,ACK",
+      "info": "Telnet session traffic",
+      "payload_ascii": "login: root..",
+      "payload_hex": "6c 6f 67 69 6e 3a 20 72 6f 6f 74 0d 0a",
+      "alerts": [
+        "INSECURE_CLEARTEXT_PROTOCOL"
+      ]
+    }
+  ]
+}
